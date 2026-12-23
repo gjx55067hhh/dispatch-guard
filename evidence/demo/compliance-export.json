@@ -1,0 +1,1 @@
+{"dispatches":[{"brief":"a-brief.md","seq":5,"session":"s1","tool":"subagent.spawn"},{"brief":null,"seq":9,"session":"s1","tool":"subagent.send"}],"preflights":[{"brief":"a-brief.md","seq":4,"session":"s1"}],"window":"demo"}

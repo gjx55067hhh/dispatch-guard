@@ -1,0 +1,223 @@
+{
+  "as_expected": 26,
+  "cases": [
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "preflight green task book",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "preflight shell task book",
+      "expected": "FAIL",
+      "findings": [
+        "过门记录首段（须在正文前 2000 字内）",
+        "四要素缺「结束」节",
+        "四要素缺「产出」节"
+      ]
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "dispatch gate green task book",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "dispatch gate shell task book with placeholder",
+      "expected": "FAIL",
+      "findings": [
+        "任务书过短（41 字），疑为空骨架",
+        "正文含 1 处未填占位「（填写）」，补齐后再派",
+        "目标过短（10 字），无具体对象，疑为空壳"
+      ]
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "brief content gate green",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "brief content gate missing pitfall",
+      "expected": "FAIL",
+      "findings": [
+        "内容门:已知坑条目过短（1字:「无」），无具体坑/无坑理由，疑为空壳"
+      ]
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "pack gate fully packed frontend book",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "pack gate bare frontend book",
+      "expected": "FAIL",
+      "findings": [
+        "缺自动装包段（命中域 [\"frontend\"]：须经网关派工自动装包，或手工补齐域技能/CORE/工具/额度登记/验收判据），禁止派工"
+      ]
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "pool manifest split across pools",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "pool manifest code all on subagent, code pool idle",
+      "expected": "FAIL",
+      "findings": [
+        "pool subagent idle_reason「无适配活」未逐开项说明，缺: [\"前端施工\", \"外部审计复跑\"]（idle_detail 逐项写为何不适配，或理由文本逐项点名）",
+        "pool worktree idle_reason「无适配活」未逐开项说明，缺: [\"前端施工\", \"外部审计复跑\"]（idle_detail 逐项写为何不适配，或理由文本逐项点名）",
+        "pool browser idle_reason「无适配活」未逐开项说明，缺: [\"前端施工\", \"外部审计复跑\"]（idle_detail 逐项写为何不适配，或理由文本逐项点名）"
+      ]
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "spawn precheck open gated dispatch",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "spawn precheck closed dispatch reused",
+      "expected": "FAIL",
+      "findings": [
+        "台账单 status=closed 非 open（关单复用/未开单）: dsp-bbbbbbbb"
+      ]
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "spawn audit with one bare spawn",
+      "expected": "FAIL",
+      "findings": [
+        "裸派无dispatch_id t subagent.spawn session=s1 seq=2 brief=None"
+      ]
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "hook blocks bare spawn",
+      "expected": "FAIL",
+      "findings": []
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "hook allows gated spawn",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "acceptance well-formed report",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "acceptance completion claim without evidence",
+      "expected": "FAIL",
+      "findings": [
+        "① 散文/不规范令牌: 总数",
+        "⑤ 缺产物字节数（完成宣称须附数字＋字节/KB/MB/GB）",
+        "⑤ 缺 ffprobe/抽帧类内容检证据（须 ffprobe/抽帧/抽查/实测/验帧/内容检；裸数字＋帧/秒与首帧目视不算）"
+      ]
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "closure ledger overdue item",
+      "expected": "FAIL",
+      "findings": [
+        "乙（判时:10:00）"
+      ]
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "closure ledger all closed",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "liveness fresh output",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "liveness missing output",
+      "expected": "FAIL",
+      "findings": [
+        "~/never-written.log: 不存在"
+      ]
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "watch silent open dispatch (30 min)",
+      "expected": "FAIL",
+      "findings": [
+        "[{\"a2a_state\":\"TASK_STATE_WORKING\",\"gap_minutes\":30.0,\"id\":\"dsp-aaaaaaaa\",\"last_signal\":\"2026-12-23 10:00\",\"limit_minutes\":10.0,\"pool\":\"remote\",\"signal_source\":\"ledger.last_report_at\",\"silent\":true}]"
+      ]
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "watch fresh open dispatch (5 min)",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "compliance audit export parsed",
+      "expected": "PASS",
+      "findings": []
+    },
+    {
+      "actual": "FAIL",
+      "as_expected": true,
+      "case": "drift fix not registered",
+      "expected": "FAIL",
+      "findings": []
+    },
+    {
+      "actual": "PASS",
+      "as_expected": true,
+      "case": "drift fix registered",
+      "expected": "PASS",
+      "findings": []
+    }
+  ],
+  "demo": "dispatch-guard",
+  "dir": "<demo-dir>",
+  "note": "All fixtures are synthetic and generated locally; no network, no secrets.",
+  "ok": true,
+  "total": 26,
+  "version": "0.1.0"
+}

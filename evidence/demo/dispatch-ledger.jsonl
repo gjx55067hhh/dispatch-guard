@@ -1,0 +1,2 @@
+{"a2a":{"state":"TASK_STATE_WORKING"},"gate_output":"OK","id":"dsp-aaaaaaaa","kind":"code","last_report_at":"2026-12-23 10:00:00","model":"model-r","pool":"remote","report_interval_min":10,"status":"open","taskbook":"~/good-brief.md","title":"demo open"}
+{"gate_output":"OK","id":"dsp-bbbbbbbb","model":"model-a","pool":"api","status":"closed","taskbook":"","title":"demo closed"}

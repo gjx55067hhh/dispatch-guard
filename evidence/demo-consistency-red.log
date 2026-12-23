@@ -1,0 +1,32 @@
+# red phase: tests/demo_consistency.rs added before regenerating evidence/demo (HEAD 9ff0e75)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/demo_consistency.rs (target/debug/deps/demo_consistency-72fa20e4bd7057bb)
+
+running 3 tests
+test comparison_detects_changed_added_and_removed_committed_files ... ok
+test committed_demo_matches_fresh_run_of_current_binary ... FAILED
+test fresh_demo_dir_field_is_independent_of_output_location ... FAILED
+
+failures:
+
+---- committed_demo_matches_fresh_run_of_current_binary stdout ----
+
+thread 'committed_demo_matches_fresh_run_of_current_binary' panicked at tests/demo_consistency.rs:106:5:
+evidence/demo is not a fresh demo output: ["content differs: demo-report.json", "content differs: guard-blocks.jsonl"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- fresh_demo_dir_field_is_independent_of_output_location stdout ----
+
+thread 'fresh_demo_dir_field_is_independent_of_output_location' panicked at tests/demo_consistency.rs:126:5:
+assertion `left == right` failed
+  left: String("target/demo-consistency-inside")
+ right: "<demo-dir>"
+
+
+failures:
+    committed_demo_matches_fresh_run_of_current_binary
+    fresh_demo_dir_field_is_independent_of_output_location
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+error: test failed, to rerun pass `--test demo_consistency`

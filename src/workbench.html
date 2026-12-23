@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DispatchGuard Workbench</title>
+<style>
+:root{--bg:#0a0a0c;--panel:#161412;--ink:#ece6d8;--muted:#969288;--gold:#c9a962;--gold2:#e8d096;--line:#5c4c2c;--ok:#78a078;--bad:#b04a42;--chip:#2a2418}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#46381c 0%,transparent 55%),var(--bg);color:var(--ink);min-height:100vh}
+header{padding:28px 32px 12px;border-bottom:1px solid #2a2418}header h1{margin:0;font:700 28px/1.2 Georgia,serif;color:var(--ink)}
+header p{margin:8px 0 0;color:var(--muted);font-size:13px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 32px 40px}
+@media(max-width:960px){main{grid-template-columns:1fr}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+section h2{margin:0 0 10px;font:600 16px/1.2 Georgia,serif;color:var(--gold2)}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+textarea,input,select{width:100%;background:#0e0d0b;color:var(--ink);border:1px solid #3a3220;border-radius:8px;padding:10px;font:13px/1.4 ui-monospace,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{background:linear-gradient(180deg,#3a3018,#2a2410);color:var(--gold2);border:1px solid var(--gold);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.1)}
+pre{background:#0e0d0b;border:1px solid #2a2418;border-radius:8px;padding:12px;overflow:auto;max-height:320px;font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:11px;margin-right:6px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>DispatchGuard Workbench</h1>
+  <p>Local · loopback-only · zero secrets · offline. Library logic runs on the server; this page never leaves the machine.</p>
+  <p id="meta" class="pill">loading…</p>
+</header>
+<main>
+  <section>
+    <h2>Task-book gates</h2>
+    <label>Task book (markdown)</label>
+    <textarea id="brief" placeholder="# 任务书：…"></textarea>
+    <div class="row">
+      <button id="btn-preflight">Run preflight</button>
+      <button id="btn-gate">Run gate</button>
+      <button id="btn-brief">Brief content</button>
+    </div>
+    <pre id="gate-out">Ready.</pre>
+  </section>
+  <section>
+    <h2>Ledger &amp; watermark</h2>
+    <div class="row">
+      <button id="btn-ledger">Inspect ledger</button>
+      <button id="btn-watch">Watch once</button>
+    </div>
+    <pre id="ledger-out">Ready.</pre>
+  </section>
+  <section>
+    <h2>Hook blocks &amp; gate decisions</h2>
+    <p class="pill">Sources: guard-blocks.jsonl · gate-decisions.jsonl</p>
+    <div class="row">
+      <button id="btn-blocks">Guard blocks</button>
+      <button id="btn-decisions">Gate decisions</button>
+    </div>
+    <pre id="blocks-out">Ready.</pre>
+  </section>
+  <section>
+    <h2>Pool status</h2>
+    <label>Pool manifest JSON</label>
+    <textarea id="manifest" placeholder='{"pools":{…}}'></textarea>
+    <div class="row">
+      <button id="btn-pool">Pool check</button>
+      <button id="btn-pool-audit">Audit manifest</button>
+    </div>
+    <pre id="pool-out">Ready.</pre>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+function show(el, data, ok) {
+  el.className = ok === true ? 'ok' : ok === false ? 'bad' : '';
+  el.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+}
+async function post(path, body) {
+  const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json', 'X-Dispatch-Guard':'1'}, body: JSON.stringify(body)});
+  const t = await r.text();
+  let j; try { j = JSON.parse(t); } catch { j = {raw:t, status:r.status}; }
+  return {status:r.status, body:j};
+}
+async function get(path) {
+  const r = await fetch(path);
+  const t = await r.text();
+  let j; try { j = JSON.parse(t); } catch { j = {raw:t, status:r.status}; }
+  return {status:r.status, body:j};
+}
+$('btn-preflight').onclick = async () => {
+  const {body} = await post('/api/preflight', {taskbook: $('brief').value});
+  show($('gate-out'), body, body.ok);
+};
+$('btn-gate').onclick = async () => {
+  const {body} = await post('/api/gate', {taskbook: $('brief').value});
+  show($('gate-out'), body, body.ok);
+};
+$('btn-brief').onclick = async () => {
+  const {body} = await post('/api/brief-content', {taskbook: $('brief').value});
+  show($('gate-out'), body, body.ok);
+};
+$('btn-ledger').onclick = async () => {
+  const {body} = await get('/api/ledger');
+  show($('ledger-out'), body, true);
+};
+$('btn-watch').onclick = async () => {
+  const {body} = await get('/api/watch');
+  show($('ledger-out'), body, body.ok !== false);
+};
+$('btn-blocks').onclick = async () => {
+  const {body} = await get('/api/blocks');
+  show($('blocks-out'), body, true);
+};
+$('btn-decisions').onclick = async () => {
+  const {body} = await get('/api/decisions');
+  show($('blocks-out'), body, true);
+};
+$('btn-pool').onclick = async () => {
+  let m; try { m = JSON.parse($('manifest').value || '{}'); } catch(e) { show($('pool-out'), {error:String(e)}, false); return; }
+  const {body} = await post('/api/pool-check', {manifest: m});
+  show($('pool-out'), body, body.ok);
+};
+$('btn-pool-audit').onclick = async () => {
+  let m; try { m = JSON.parse($('manifest').value || '{}'); } catch(e) { show($('pool-out'), {error:String(e)}, false); return; }
+  const {body} = await post('/api/pool-audit', {manifest: m});
+  show($('pool-out'), body, (body.fails||[]).length===0);
+};
+get('/api/meta').then(({body}) => {
+  $('meta').textContent = 'v' + (body.version||'?') + ' · pools ' + (body.pools||[]).join(', ') + ' · state ' + (body.state_dir||'');
+});
+</script>
+</body>
+</html>

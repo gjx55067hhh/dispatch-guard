@@ -1,0 +1,90 @@
+# red phase: tests/rereview_fixes.rs before fixes (HEAD b427425)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running tests/rereview_fixes.rs (target/debug/deps/rereview_fixes-d2bef8650d703a23)
+
+running 7 tests
+test favicon_returns_204 ... FAILED
+test watch_still_reports_unreadable_ledger_as_error ... ok
+test watch_on_fresh_directory_without_ledger_matches_ledger_endpoint ... FAILED
+test watch_with_existing_ledger_still_reports_rows ... ok
+test help_help_prints_help_and_exits_zero ... FAILED
+test http_fresh_directory_watch_returns_200 ... FAILED
+test http_rejects_multiple_host_headers_on_every_method ... FAILED
+
+failures:
+
+---- favicon_returns_204 stdout ----
+
+thread 'favicon_returns_204' panicked at tests/rereview_fixes.rs:203:5:
+assertion `left == right` failed
+  left: 404
+ right: 204
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- watch_on_fresh_directory_without_ledger_matches_ledger_endpoint stdout ----
+
+thread 'watch_on_fresh_directory_without_ledger_matches_ledger_endpoint' panicked at tests/rereview_fixes.rs:42:5:
+assertion `left == right` failed: watch without a ledger: {
+  "error": "台账不存在: /tmp/.tmpfehWV2/.dispatch-guard/dispatch-ledger.jsonl"
+}
+  left: 500
+ right: 200
+
+---- help_help_prints_help_and_exits_zero stdout ----
+
+thread 'help_help_prints_help_and_exits_zero' panicked at tests/rereview_fixes.rs:194:5:
+assertion `left == right` failed: error: unrecognized subcommand '--help'
+
+Usage: dispatch-guard [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+  left: 1
+ right: 0
+
+---- http_fresh_directory_watch_returns_200 stdout ----
+
+thread 'http_fresh_directory_watch_returns_200' panicked at tests/rereview_fixes.rs:158:5:
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json; charset=utf-8
+Content-Length: 71
+Connection: close
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'
+
+{
+  "error": "台账不存在: .dispatch-guard/dispatch-ledger.jsonl"
+}
+
+---- http_rejects_multiple_host_headers_on_every_method stdout ----
+
+thread 'http_rejects_multiple_host_headers_on_every_method' panicked at tests/rereview_fixes.rs:181:9:
+"GET /api/ledger HTTP/1.1\r\nHost: 127.0.0.1:32983\r\nHost: evil.example\r\n\r\n": HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 107
+Connection: close
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'
+
+{
+  "exists": false,
+  "malformed": 0,
+  "open": 0,
+  "open_ids_html": [],
+  "open_rows": [],
+  "rows": 0
+}
+
+
+failures:
+    favicon_returns_204
+    help_help_prints_help_and_exits_zero
+    http_fresh_directory_watch_returns_200
+    http_rejects_multiple_host_headers_on_every_method
+    watch_on_fresh_directory_without_ledger_matches_ledger_endpoint
+
+test result: FAILED. 2 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+error: test failed, to rerun pass `--test rereview_fixes`

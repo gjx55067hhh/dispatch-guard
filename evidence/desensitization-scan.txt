@@ -1,0 +1,58 @@
+scan 2026-12-23 23:43 Asia/Shanghai (coverage follow-up)
+== tracked + untracked non-ignored files (git ls-files), flagged terms
+no hits
+== local absolute build paths (absolute build-directory prefix) in those files (absolute box paths from generated logs/demo output, not personal data)
+evidence/coverage-followup-tests.log
+evidence/coverage-summary.txt
+evidence/demo/demo-report.json
+evidence/demo/dispatch-ledger.jsonl
+evidence/demo/good-brief.md
+evidence/quality-gates.log
+evidence/red-01-tests-before-implementation.log
+tools/differential.py
+tools/latency.py
+== internal IP patterns (10.x, 192.168.x, 172.16-31.x)
+no hits
+== full git history: flagged-term occurrences per commit
+b0be74a 0
+1438301 4
+37e43f4 4
+f3005af 4
+== history detail (the internal quota-catalog word carried from the source pack; removed from the worktree in b0be74a, still present in earlier commits; history not rewritten)
+14383015feade6009d6236177e5c5117a2a0f205:evidence/demo/demo-report.json:1
+14383015feade6009d6236177e5c5117a2a0f205:src/pack.rs:3
+37e43f47ba6f46ea2b54ababc785a67db7f65d54:evidence/demo/demo-report.json:1
+37e43f47ba6f46ea2b54ababc785a67db7f65d54:src/pack.rs:3
+f3005af18fbbf1b96dde695fc6ec6e6f5770d424:evidence/demo/demo-report.json:1
+f3005af18fbbf1b96dde695fc6ec6e6f5770d424:src/pack.rs:3
+== commits
+b0be74a fix: audit must-fix items for DispatchGuard 0.1.0
+1438301 test: red-phase audit must-fix regressions (10 fail / 4 pass)
+37e43f4 Remove scratch evidence file
+f3005af DispatchGuard 0.1.0 local release candidate
+
+scan 2026-12-23 Asia/Shanghai (workbench security follow-up)
+== worktree (git ls-files -co --exclude-standard): absolute local paths with trailing slash
+none (demo now writes ~/... paths; tool defaults are relative; evidence logs use repository-relative paths)
+== worktree: flagged terms
+none, apart from the public Agent Ratchet repository URL already documented in the spec
+== full git history: absolute local paths per commit (history not rewritten)
+15f9a31 15
+b0be74a 13
+1438301 13
+37e43f4 13
+f3005af 13
+== full git history: internal quota-catalog word per commit (history not rewritten)
+15f9a31 0
+b0be74a 0
+1438301 4
+37e43f4 4
+f3005af 4
+
+scan 2026-12-24 Asia/Shanghai (demo consistency follow-up)
+== worktree (git ls-files -co --exclude-standard): absolute local paths with trailing slash: none
+== worktree: internal quota-catalog word: none
+
+scan 2026-12-24 Asia/Shanghai (re-review fix)
+== worktree (git ls-files -co --exclude-standard): absolute local paths with trailing slash: none
+== worktree: internal quota-catalog word: none

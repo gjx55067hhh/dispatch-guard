@@ -1,0 +1,1 @@
+{"spawns":[{"at":"t","brief":"good-brief.md","dispatch_id":"dsp-aaaaaaaa","seq":1,"session":"s1","tool":"subagent.spawn"},{"at":"t","brief":null,"dispatch_id":null,"seq":2,"session":"s1","tool":"subagent.spawn"}],"window":"demo"}

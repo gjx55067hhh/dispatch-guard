@@ -1,0 +1,86 @@
+{
+ "note": "Random mutations (seed 20261223) of seed fixtures; agreement = same exit code. Inputs are synthetic, not field data.",
+ "reference": "handover Python scripts (recipe_gate stubbed as no-op because it is absent from the pack)",
+ "results": {
+  "preflight": {
+   "cases": 400,
+   "agree": 398,
+   "agreement": 0.995,
+   "disagree_count": 2,
+   "disagreements": [
+    {
+     "python": 0,
+     "rust": 2,
+     "file": "case142-brief.md",
+     "channel": "none"
+    },
+    {
+     "python": 0,
+     "rust": 2,
+     "file": "case307-brief.md",
+     "channel": "browser"
+    }
+   ]
+  },
+  "dispatch_gate": {
+   "cases": 400,
+   "agree": 400,
+   "agreement": 1.0,
+   "disagree_count": 0,
+   "disagreements": []
+  },
+  "brief_content": {
+   "cases": 400,
+   "agree": 400,
+   "agreement": 1.0,
+   "disagree_count": 0,
+   "disagreements": []
+  },
+  "pack": {
+   "cases": 400,
+   "agree": 400,
+   "agreement": 1.0,
+   "disagree_count": 0,
+   "disagreements": []
+  },
+  "acceptance": {
+   "cases": 300,
+   "agree": 300,
+   "agreement": 1.0,
+   "disagree_count": 0,
+   "disagreements": []
+  },
+  "closure": {
+   "cases": 150,
+   "agree": 150,
+   "agreement": 1.0,
+   "disagree_count": 0,
+   "disagreements": []
+  },
+  "liveness_report": {
+   "cases": 150,
+   "agree": 150,
+   "agreement": 1.0,
+   "disagree_count": 0,
+   "disagreements": []
+  },
+  "pool_check": {
+   "cases": 300,
+   "agree": 298,
+   "agreement": 0.9933,
+   "disagree_count": 2,
+   "disagreements": [
+    {
+     "python": 0,
+     "rust": 2,
+     "file": "pool-manifest-171.json"
+    },
+    {
+     "python": 0,
+     "rust": 2,
+     "file": "pool-manifest-212.json"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,251 @@
+# cargo llvm-cov --locked --all-targets --summary-only (cargo-llvm-cov 0.6.21, rustc 1.85.1), workbench security follow-up, 2026-12-23 Asia/Shanghai
+# absolute build-directory prefixes removed; paths are repository-relative
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling dispatch-guard v0.1.0 (.)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.55s
+     Running unittests src/lib.rs (target/llvm-cov-target/debug/deps/dispatch_guard-0d87f044be5ab217)
+
+running 1 test
+test hook::tests::camel_and_kebab ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/llvm-cov-target/debug/deps/dispatch_guard-f370db149e3b048e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adversarial.rs (target/llvm-cov-target/debug/deps/adversarial-0b4077ef1bed94db)
+
+running 7 tests
+test adversarial_pool_manifest_wrong_shapes ... ok
+test adversarial_binary_taskbook_is_io_error_not_panic ... ok
+test adversarial_directory_as_taskbook ... ok
+test adversarial_config_file_errors_exit_1 ... ok
+test adversarial_ledger_wrong_types_do_not_panic ... ok
+test adversarial_crlf_taskbook_still_parsed ... ok
+test adversarial_unicode_and_huge_inputs_do_not_panic ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests/audit_fixes.rs (target/llvm-cov-target/debug/deps/audit_fixes-998929696880e32c)
+
+running 14 tests
+test audit_hook_denies_non_object_json ... ok
+test audit_hook_malformed_json_fails_closed ... ok
+test audit_hook_denies_object_without_tool_name ... ok
+test audit_pool_accepts_ratchet_manifest_with_peer ... ok
+test audit_hook_detects_camel_pascal_kebab_spawn_names ... ok
+test audit_hook_blocks_camelcase_spawn_without_id ... ok
+test audit_serve_refuses_non_loopback_bind ... ok
+test audit_hook_rejects_forged_dispatch_token ... ok
+test audit_hook_accepts_valid_ratchet_dispatch_token ... ok
+test audit_readme_hook_example_uses_dsp_id_and_runs ... ok
+test audit_drift_concurrent_appends_remain_parseable ... ok
+test audit_gate_decisions_are_recorded_append_only ... ok
+test audit_guard_blocks_concurrent_large_records_remain_parseable ... ok
+test audit_workbench_serves_interactive_offline_ui ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests/audits.rs (target/llvm-cov-target/debug/deps/audits-4acbf870f9adffdb)
+
+running 20 tests
+test acceptance_missing_total_reconciliation ... ok
+test acceptance_legacy_pass_form ... ok
+test acceptance_last_line_must_be_verdict ... ok
+test acceptance_derived_mismatch_requires_total_token ... ok
+test acceptance_good_report_passes ... ok
+test acceptance_prose_tokens_rejected ... ok
+test acceptance_completion_claim_needs_bytes_and_content_check ... ok
+test acceptance_token_without_body_enumeration ... ok
+test acceptance_duplicate_registration_must_be_in_verdict ... ok
+test acceptance_template_n_must_equal_token_count ... ok
+test compliance_rates_first_follow_split ... ok
+test liveness_paths_missing_empty_stale ... ok
+test drift_register_lifecycle ... ok
+test closure_counts_and_exit_codes ... ok
+test liveness_report_step_evidence ... ok
+test cli_compliance ... ok
+test cli_drift_exit_codes ... ok
+test cli_liveness_modes ... ok
+test cli_closure_exit_codes ... ok
+test cli_acceptance_exit_codes ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/coverage_audit_fix.rs (target/llvm-cov-target/debug/deps/coverage_audit_fix-e1211aeca64f3ce3)
+
+running 7 tests
+test jsonl_writer_reports_errors ... ok
+test token_secret_from_environment_is_accepted ... ok
+test ratchet_manifest_validation_errors_are_reported ... ok
+test token_verification_covers_every_failure_code ... ok
+test decisions_ledger_limits_and_missing_file ... ok
+test spawn_tool_detection_camel_acronym_and_separators ... ok
+test hook_token_branches_fail_closed ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/extra.rs (target/llvm-cov-target/debug/deps/extra-0015ec20732238cb)
+
+running 7 tests
+test config_loading_paths ... ok
+test time_parsing_and_formatting ... ok
+test watch_uses_stage_file_and_flags_missing_signal ... ok
+test text_helpers ... ok
+test hook_explicit_dispatch_id_and_missing_ledger ... ok
+test mcp_every_tool_returns_a_verdict ... ok
+test cli_text_outputs_and_error_paths ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+
+     Running tests/gate.rs (target/llvm-cov-target/debug/deps/gate-a8d32a40b176bf1e)
+
+running 19 tests
+test brief_content_explicit_no_pitfall_with_reason_passes ... ok
+test brief_content_no_file_output_declared_is_ok ... ok
+test brief_content_good_passes_and_reds_caught ... ok
+test missing_file_fails ... ok
+test pack_gate_code_kind_cannot_evade_frontend_pack ... ok
+test pack_gate_full_pack_passes_and_bare_fails ... ok
+test pack_gate_missing_skill_named ... ok
+test pack_gate_pack_section_does_not_self_trigger ... ok
+test pack_gate_plain_book_not_blocked_and_meta_kind_exempt ... ok
+test cli_gate_and_pack_exit_codes ... ok
+test deploy_action_requires_authorization_quote_with_time ... ok
+test good_book_passes_full_gate ... ok
+test gate_includes_preflight_findings ... ok
+test missing_attachment_path_fails ... ok
+test gate_record_without_summary_fails_gate ... ok
+test shell_goal_and_unverifiable_end_fail ... ok
+test short_book_and_placeholders_fail ... ok
+test self_declared_unready_fails_but_meta_mention_does_not ... ok
+test handoff_stage_file_and_interval_clauses_required ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+     Running tests/interfaces.rs (target/llvm-cov-target/debug/deps/interfaces-c7c64db25c5c0ffc)
+
+running 6 tests
+test watch_once_flags_silent_open_rows ... ok
+test cli_help_and_unknown_command ... ok
+test mcp_stdio_initialize_list_and_call ... ok
+test hook_allows_non_spawn_and_valid_spawn_blocks_bad_spawn ... ok
+test demo_with_relative_dir_still_passes_all_cases ... ok
+test demo_runs_all_gates_and_reports_expected_verdicts ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests/ledger_spawn.rs (target/llvm-cov-target/debug/deps/ledger_spawn-2942728004f6cd78)
+
+running 7 tests
+test audit_bare_spawns_and_warn_buckets ... ok
+test event_style_ledger_is_folded ... ok
+test precheck_gate_not_ok_audit_on_subagent_and_missing_book ... ok
+test amendment_brief_names_are_accepted ... ok
+test precheck_green_and_red_cases ... ok
+test malformed_ledger_lines_are_reported_not_ignored ... ok
+test cli_spawn_commands ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/pool.rs (target/llvm-cov-target/debug/deps/pool-af249135184598ac)
+
+running 11 tests
+test busy_without_task_idle_without_reason_illegal_state ... ok
+test init_skeleton_fails_until_filled ... ok
+test audit_detects_fake_fill_patterns ... ok
+test custom_pool_config_is_honoured ... ok
+test good_manifest_passes ... ok
+test missing_pool_and_bad_legacy_manifest_fail ... ok
+test no_fit_reason_must_explain_each_item ... ok
+test unassigned_item_missing_model_and_illegal_pool ... ok
+test all_subagent_code_with_idle_remote_fails_unless_memory_measured ... ok
+test cli_pool_audit_stale_manifest_fails ... ok
+test cli_pool_commands ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/preflight.rs (target/llvm-cov-target/debug/deps/preflight-0272960c2e91bc6d)
+
+running 23 tests
+test cli_preflight_exit_codes_and_json ... ok
+test chunk_generation_requires_three_return_rules ... ok
+test channel_book_requires_channel_sections ... ok
+test channel_book_complete_passes ... ok
+test channel_flag_triggers_channel_layer_even_without_keywords ... ok
+test channel_items_named_individually ... ok
+test chunk_meta_mention_and_code_do_not_trigger ... ok
+test absolute_promise_vetoed_but_quoted_mention_allowed ... ok
+test future_tense_gate_record_fails ... ok
+test fetch_requires_pinned_account_and_channel ... ok
+test only_check_replay_runs_single_check ... ok
+test gate_record_after_2000_chars_fails ... ok
+test gate_record_without_skill_section_core_fails ... ok
+test good_book_passes_preflight ... ok
+test four_elements_bold_form_accepted_and_missing_named ... ok
+test report_discipline_without_water_level_fails ... ok
+test report_discipline_two_reports_with_stage_counts_as_water_level ... ok
+test missing_attachment_word_fails ... ok
+test missing_gate_record_fails ... ok
+test v2_gate_record_without_summary_fails ... ok
+test site_recipe_without_popup_classification_fails ... ok
+test login_protection_needs_two_objects_and_three_actions ... ok
+test stop_or_replace_requires_in_instance_process_check ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/workbench.rs (target/llvm-cov-target/debug/deps/workbench-43e47a4ba19ff591)
+
+running 14 tests
+test host_allowlist_accepts_loopback_names_only ... ok
+test ledger_endpoint_reports_missing_ledger_without_error ... ok
+test router_pool_endpoints_support_both_manifest_formats ... ok
+test router_rejects_bad_json_bodies ... ok
+test router_ledger_watch_blocks_and_escaping ... ok
+test router_unknown_path_and_wrong_method ... ok
+test router_serves_page_and_meta ... ok
+test serve_rejects_bad_bind_addresses_and_busy_ports ... ok
+test router_is_read_only_for_ledger_and_escape_covers_all_chars ... ok
+test cli_serve_stops_gracefully_on_shutdown_request ... ok
+test router_gate_endpoints_match_library_and_record_decisions ... ok
+test http_rejects_foreign_or_missing_host_with_403 ... ok
+test http_rejects_cross_site_shutdown_and_other_posts ... ok
+test http_server_handles_limits_concurrency_and_graceful_shutdown ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.40s
+
+warning: 2 functions have mismatched data
+Filename                                                                Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+usr/src/rustc-1.85.1/library/core/src/panic.rs                                2                 2     0.00%           2                 2     0.00%           4                 4     0.00%           0                 0         -
+usr/src/rustc-1.85.1/library/std/src/sys/thread_local/native/mod.rs           3                 1    66.67%           3                 1    66.67%           7                 2    71.43%           0                 0         -
+src/acceptance.rs                                  187                25    86.63%          28                 3    89.29%         269                34    87.36%           0                 0         -
+src/brief.rs                                        45                 2    95.56%           6                 0   100.00%          76                 0   100.00%           0                 0         -
+src/closure.rs                                      30                 0   100.00%           4                 0   100.00%          32                 0   100.00%           0                 0         -
+src/compliance.rs                                   81                 7    91.36%          16                 0   100.00%         100                 4    96.00%           0                 0         -
+src/config.rs                                       42                 2    95.24%          10                 0   100.00%          63                 1    98.41%           0                 0         -
+src/decisions.rs                                    30                 2    93.33%           3                 0   100.00%          41                 2    95.12%           0                 0         -
+src/demo.rs                                        126                34    73.02%          25                12    52.00%         290                16    94.48%           0                 0         -
+src/drift.rs                                        70                10    85.71%          11                 1    90.91%         109                 4    96.33%           0                 0         -
+src/gate.rs                                        146                19    86.99%          12                 0   100.00%         189                16    91.53%           0                 0         -
+src/hook.rs                                        143                 1    99.30%          26                 0   100.00%         250                 0   100.00%           0                 0         -
+src/jsonl.rs                                        29                 7    75.86%           6                 3    50.00%          26                 5    80.77%           0                 0         -
+src/ledger.rs                                      103                14    86.41%          18                 1    94.44%         147                10    93.20%           0                 0         -
+src/lib.rs                                           3                 0   100.00%           3                 0   100.00%          17                 0   100.00%           0                 0         -
+src/liveness.rs                                     90                 6    93.33%          16                 1    93.75%         134                 6    95.52%           0                 0         -
+src/main.rs                                        529                88    83.36%          92                53    42.39%         816               101    87.62%           0                 0         -
+src/mcp.rs                                         293                29    90.10%          58                 5    91.38%         268                10    96.27%           0                 0         -
+src/pack.rs                                        162                19    88.27%          23                 0   100.00%         334                11    96.71%           0                 0         -
+src/pool.rs                                        391                16    95.91%          73                 3    95.89%         515                12    97.67%           0                 0         -
+src/preflight.rs                                   210                12    94.29%          28                 1    96.43%         261                 9    96.55%           0                 0         -
+src/spawn.rs                                       149                10    93.29%          31                 3    90.32%         233                 8    96.57%           0                 0         -
+src/text.rs                                         42                 4    90.48%          13                 2    84.62%          45                 5    88.89%           0                 0         -
+src/timeutil.rs                                    104                18    82.69%          16                 0   100.00%         110                 3    97.27%           0                 0         -
+src/token.rs                                       127                19    85.04%          25                 9    64.00%         225                15    93.33%           0                 0         -
+src/watch.rs                                        62                 5    91.94%          12                 1    91.67%          75                 1    98.67%           0                 0         -
+src/workbench.rs                                   316                31    90.19%          41                 4    90.24%         417                22    94.72%           0                 0         -
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                                                      3515               383    89.10%         601               105    82.53%        5053               301    94.04%           0                 0         -

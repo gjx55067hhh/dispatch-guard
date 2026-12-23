@@ -1,0 +1,96 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/audit_fixes.rs (target/debug/deps/audit_fixes-27e1ccf512efe95f)
+
+running 14 tests
+test audit_hook_accepts_valid_ratchet_dispatch_token ... FAILED
+test audit_hook_blocks_camelcase_spawn_without_id ... FAILED
+test audit_hook_denies_non_object_json ... FAILED
+test audit_hook_denies_object_without_tool_name ... FAILED
+test audit_hook_detects_camel_pascal_kebab_spawn_names ... FAILED
+test audit_hook_malformed_json_fails_closed ... ok
+test audit_hook_rejects_forged_dispatch_token ... ok
+test audit_pool_accepts_ratchet_manifest_with_peer ... FAILED
+test audit_readme_hook_example_uses_dsp_id_and_runs ... FAILED
+test audit_serve_refuses_non_loopback_bind ... ok
+test audit_drift_concurrent_appends_remain_parseable ... ok
+test audit_guard_blocks_concurrent_large_records_remain_parseable ... FAILED
+test audit_gate_decisions_are_recorded_append_only ... FAILED
+test audit_workbench_serves_interactive_offline_ui ... FAILED
+
+failures:
+
+---- audit_hook_accepts_valid_ratchet_dispatch_token stdout ----
+
+thread 'audit_hook_accepts_valid_ratchet_dispatch_token' panicked at tests/audit_fixes.rs:265:5:
+assertion `left == right` failed: {"allowed":false,"code":"BARE_SPAWN_BLOCKED","dispatch_id":null,"findings":["spawn 未携带 dispatch_id（首行无 dsp-xxxxxxxx）"],"message":"Blocked: spawn requires an open, gated dispatch id on the first line of the prompt (or dispatch_id field). Open it via Agent Ratchet first.","tool_name":"spawn_subagent"}
+  left: 2
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- audit_hook_blocks_camelcase_spawn_without_id stdout ----
+
+thread 'audit_hook_blocks_camelcase_spawn_without_id' panicked at tests/audit_fixes.rs:62:5:
+assertion `left == right` failed: {"allowed":true,"reason":"not a spawn tool","tool_name":"SpawnSubagent"}
+  left: 0
+ right: 2
+
+---- audit_hook_denies_non_object_json stdout ----
+
+thread 'audit_hook_denies_non_object_json' panicked at tests/audit_fixes.rs:74:9:
+assertion `left == right` failed: raw=[1,2] v={"allowed":true,"reason":"not a spawn tool","tool_name":""}
+  left: 0
+ right: 2
+
+---- audit_hook_denies_object_without_tool_name stdout ----
+
+thread 'audit_hook_denies_object_without_tool_name' panicked at tests/audit_fixes.rs:85:5:
+assertion `left == right` failed: {"allowed":true,"reason":"not a spawn tool","tool_name":""}
+  left: 0
+ right: 2
+
+---- audit_hook_detects_camel_pascal_kebab_spawn_names stdout ----
+
+thread 'audit_hook_detects_camel_pascal_kebab_spawn_names' panicked at tests/audit_fixes.rs:45:9:
+expected spawn tool recognition for SpawnSubagent
+
+---- audit_pool_accepts_ratchet_manifest_with_peer stdout ----
+
+thread 'audit_pool_accepts_ratchet_manifest_with_peer' panicked at tests/audit_fixes.rs:181:5:
+ratchet manifest should audit clean, fails=["pool_check: pool subagent state 非法", "pool_check: pool remote state 非法", "pool_check: pool worktree state 非法", "pool_check: pool api state 非法", "pool_check: pool browser state 非法", "含非当前池集/划掉池 [\"peer\"]（退役池 [\"legacy-a\", \"legacy-b\"] 不归调度）"]
+
+---- audit_readme_hook_example_uses_dsp_id_and_runs stdout ----
+
+thread 'audit_readme_hook_example_uses_dsp_id_and_runs' panicked at tests/audit_fixes.rs:296:5:
+README.md still shows invalid D-0007 example
+
+---- audit_guard_blocks_concurrent_large_records_remain_parseable stdout ----
+
+thread 'audit_guard_blocks_concurrent_large_records_remain_parseable' panicked at tests/audit_fixes.rs:132:13:
+unparseable guard-blocks line 7: trailing characters at line 1 column 10168; snippet="{\"at\":\"2026-12-23 23:16:59\",\"code\":\"BARE_SPAWN_BLOCKED\",\"dispatch_id\":null,\"find"
+
+---- audit_gate_decisions_are_recorded_append_only stdout ----
+
+thread 'audit_gate_decisions_are_recorded_append_only' panicked at tests/audit_fixes.rs:440:5:
+gate should append gate-decisions.jsonl under state dir
+
+---- audit_workbench_serves_interactive_offline_ui stdout ----
+
+thread 'audit_workbench_serves_interactive_offline_ui' panicked at tests/audit_fixes.rs:384:5:
+missing listen banner: ""
+
+
+failures:
+    audit_gate_decisions_are_recorded_append_only
+    audit_guard_blocks_concurrent_large_records_remain_parseable
+    audit_hook_accepts_valid_ratchet_dispatch_token
+    audit_hook_blocks_camelcase_spawn_without_id
+    audit_hook_denies_non_object_json
+    audit_hook_denies_object_without_tool_name
+    audit_hook_detects_camel_pascal_kebab_spawn_names
+    audit_pool_accepts_ratchet_manifest_with_peer
+    audit_readme_hook_example_uses_dsp_id_and_runs
+    audit_workbench_serves_interactive_offline_ui
+
+test result: FAILED. 4 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `--test audit_fixes`

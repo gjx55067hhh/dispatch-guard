@@ -1,0 +1,45 @@
+{
+  "assignments": {
+    "前端施工": {
+      "kind": "code",
+      "model": "model-r",
+      "pool": "remote"
+    },
+    "外部审计复跑": {
+      "kind": "audit",
+      "model": "model-a",
+      "pool": "api"
+    }
+  },
+  "blocked": {},
+  "open_items": [
+    "前端施工",
+    "外部审计复跑"
+  ],
+  "pools": {
+    "api": {
+      "state": "busy",
+      "task": "外部审计复跑"
+    },
+    "browser": {
+      "idle_reason": "等边界：本轮无该池活",
+      "state": "idle"
+    },
+    "peer": {
+      "idle_reason": "等边界：本轮无该池活",
+      "state": "idle"
+    },
+    "remote": {
+      "state": "busy",
+      "task": "前端施工"
+    },
+    "subagent": {
+      "idle_reason": "等边界：本轮无该池活",
+      "state": "idle"
+    },
+    "worktree": {
+      "idle_reason": "等边界：本轮无该池活",
+      "state": "idle"
+    }
+  }
+}

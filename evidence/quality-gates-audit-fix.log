@@ -1,0 +1,5 @@
+audit-fix quality gates 2026-12-23 23:27 Asia/Shanghai
+cargo fmt --check: OK
+cargo clippy --all-targets --all-features -- -D warnings: OK
+cargo test --locked: 115 passed / 0 failed (was 100 before audit fixes)
+cargo build --release: OK

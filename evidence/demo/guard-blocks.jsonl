@@ -1,0 +1,1 @@
+{"at":"2026-12-24 00:15:49","code":"BARE_SPAWN_BLOCKED","dispatch_id":null,"findings":["spawn 未携带 dispatch_id（首行无 dsp-xxxxxxxx）且无有效 dispatch_token"],"tool_name":"subagent.spawn"}

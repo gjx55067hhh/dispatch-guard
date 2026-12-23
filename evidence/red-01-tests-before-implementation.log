@@ -1,0 +1,200 @@
+   Compiling libc v0.2.192
+   Compiling rustix v1.1.7
+   Compiling getrandom v0.4.4
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling tempfile v3.27.0
+   Compiling dispatch-guard v0.1.0 (.)
+error: environment variable `CARGO_BIN_EXE_dispatch-guard` not defined at compile time
+ --> tests/common/mod.rs:6:18
+  |
+6 |     Command::new(env!("CARGO_BIN_EXE_dispatch-guard"))
+  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: Cargo sets build script variables at run time. Use `std::env::var("CARGO_BIN_EXE_dispatch-guard")` instead
+  = note: this error originates in the macro `env` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0432]: unresolved import `dispatch_guard::brief`
+ --> tests/gate.rs:3:21
+  |
+3 | use dispatch_guard::brief::brief_content;
+  |                     ^^^^^ could not find `brief` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::config`
+ --> tests/gate.rs:4:21
+  |
+4 | use dispatch_guard::config::Config;
+  |                     ^^^^^^ could not find `config` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::gate`
+ --> tests/gate.rs:5:21
+  |
+5 | use dispatch_guard::gate::{dispatch_gate, GateOptions};
+  |                     ^^^^ could not find `gate` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::pack`
+ --> tests/gate.rs:6:21
+  |
+6 | use dispatch_guard::pack::{pack_check, render_pack};
+  |                     ^^^^ could not find `pack` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::config`
+ --> tests/adversarial.rs:3:21
+  |
+3 | use dispatch_guard::config::Config;
+  |                     ^^^^^^ could not find `config` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::gate`
+ --> tests/adversarial.rs:4:21
+  |
+4 | use dispatch_guard::gate::{dispatch_gate, GateOptions};
+  |                     ^^^^ could not find `gate` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::ledger`
+ --> tests/adversarial.rs:5:21
+  |
+5 | use dispatch_guard::ledger::Ledger;
+  |                     ^^^^^^ could not find `ledger` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::preflight`
+ --> tests/adversarial.rs:6:21
+  |
+6 | use dispatch_guard::preflight::preflight;
+  |                     ^^^^^^^^^ could not find `preflight` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::ledger`
+ --> tests/ledger_spawn.rs:3:21
+  |
+3 | use dispatch_guard::ledger::Ledger;
+  |                     ^^^^^^ could not find `ledger` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::spawn`
+ --> tests/ledger_spawn.rs:4:21
+  |
+4 | use dispatch_guard::spawn::{spawn_audit, spawn_precheck};
+  |                     ^^^^^ could not find `spawn` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::config`
+ --> tests/pool.rs:3:21
+  |
+3 | use dispatch_guard::config::Config;
+  |                     ^^^^^^ could not find `config` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::pool`
+ --> tests/pool.rs:4:21
+  |
+4 | use dispatch_guard::pool::{audit_manifest, manifest_init, pool_check};
+  |                     ^^^^ could not find `pool` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::config`
+ --> tests/preflight.rs:3:21
+  |
+3 | use dispatch_guard::config::Config;
+  |                     ^^^^^^ could not find `config` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::preflight`
+ --> tests/preflight.rs:4:21
+  |
+4 | use dispatch_guard::preflight::{preflight, preflight_only};
+  |                     ^^^^^^^^^ could not find `preflight` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::acceptance`
+ --> tests/audits.rs:3:21
+  |
+3 | use dispatch_guard::acceptance::acceptance;
+  |                     ^^^^^^^^^^ could not find `acceptance` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::closure`
+ --> tests/audits.rs:4:21
+  |
+4 | use dispatch_guard::closure::closure_check;
+  |                     ^^^^^^^ could not find `closure` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::compliance`
+ --> tests/audits.rs:5:21
+  |
+5 | use dispatch_guard::compliance::compliance;
+  |                     ^^^^^^^^^^ could not find `compliance` in `dispatch_guard`
+
+error[E0412]: cannot find type `Verdict` in crate `dispatch_guard`
+  --> tests/gate.rs:25:40
+   |
+25 | fn gate(text: &str) -> dispatch_guard::Verdict {
+   |                                        ^^^^^^^ not found in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::drift`
+ --> tests/audits.rs:6:21
+  |
+6 | use dispatch_guard::drift::DriftRegister;
+  |                     ^^^^^ could not find `drift` in `dispatch_guard`
+
+error[E0432]: unresolved import `dispatch_guard::liveness`
+ --> tests/audits.rs:7:21
+  |
+7 | use dispatch_guard::liveness::{last_step_evidence, liveness_paths};
+  |                     ^^^^^^^^ could not find `liveness` in `dispatch_guard`
+
+error[E0433]: failed to resolve: could not find `brief` in `dispatch_guard`
+  --> tests/adversarial.rs:14:33
+   |
+14 |         let _ = dispatch_guard::brief::brief_content(t);
+   |                                 ^^^^^ could not find `brief` in `dispatch_guard`
+
+error[E0433]: failed to resolve: could not find `pack` in `dispatch_guard`
+  --> tests/adversarial.rs:15:33
+   |
+15 |         let _ = dispatch_guard::pack::pack_check(t, &cfg);
+   |                                 ^^^^ could not find `pack` in `dispatch_guard`
+
+error[E0433]: failed to resolve: could not find `acceptance` in `dispatch_guard`
+  --> tests/adversarial.rs:16:33
+   |
+16 |         let _ = dispatch_guard::acceptance::acceptance(t);
+   |                                 ^^^^^^^^^^ could not find `acceptance` in `dispatch_guard`
+
+error[E0433]: failed to resolve: could not find `closure` in `dispatch_guard`
+  --> tests/adversarial.rs:17:33
+   |
+17 |         let _ = dispatch_guard::closure::closure_check(t, (12, 0));
+   |                                 ^^^^^^^ could not find `closure` in `dispatch_guard`
+
+error[E0433]: failed to resolve: could not find `spawn` in `dispatch_guard`
+  --> tests/adversarial.rs:52:29
+   |
+52 |     let _ = dispatch_guard::spawn::spawn_precheck("dsp-1", "dsp-1", &l);
+   |                             ^^^^^ could not find `spawn` in `dispatch_guard`
+
+error[E0433]: failed to resolve: could not find `spawn` in `dispatch_guard`
+  --> tests/adversarial.rs:53:29
+   |
+53 |     let _ = dispatch_guard::spawn::spawn_audit(&[serde_json::json!({"tool": 1})], &l, true);
+   |                             ^^^^^ could not find `spawn` in `dispatch_guard`
+
+error[E0433]: failed to resolve: could not find `pool` in `dispatch_guard`
+  --> tests/adversarial.rs:65:33
+   |
+65 |         let e = dispatch_guard::pool::pool_check(&v, &cfg);
+   |                                 ^^^^ could not find `pool` in `dispatch_guard`
+
+error[E0433]: failed to resolve: could not find `timeutil` in `dispatch_guard`
+   --> tests/audits.rs:161:31
+    |
+161 |     let now = dispatch_guard::timeutil::parse_minute("2026-12-07 23:41").unwrap();
+    |                               ^^^^^^^^ could not find `timeutil` in `dispatch_guard`
+
+For more information about this error, try `rustc --explain E0432`.
+Some errors have detailed explanations: E0412, E0432.
+For more information about an error, try `rustc --explain E0412`.
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `dispatch-guard` (test "preflight") due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `dispatch-guard` (test "gate") due to 6 previous errors
+error: could not compile `dispatch-guard` (test "adversarial") due to 12 previous errors
+error: could not compile `dispatch-guard` (test "ledger_spawn") due to 3 previous errors
+error: could not compile `dispatch-guard` (test "pool") due to 3 previous errors
+error: could not compile `dispatch-guard` (test "interfaces") due to 1 previous error
+error: could not compile `dispatch-guard` (test "audits") due to 7 previous errors

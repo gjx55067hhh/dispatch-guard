@@ -1,0 +1,93 @@
+{
+  "preflight": {
+    "rust": {
+      "n": 55,
+      "median_ms": 3.08,
+      "p95_ms": 3.86,
+      "exit": 0
+    },
+    "python_reference": {
+      "n": 55,
+      "median_ms": 27.77,
+      "p95_ms": 30.84,
+      "exit": 0
+    }
+  },
+  "gate": {
+    "rust": {
+      "n": 55,
+      "median_ms": 10.91,
+      "p95_ms": 13.06,
+      "exit": 0
+    },
+    "python_reference": {
+      "n": 55,
+      "median_ms": 65.45,
+      "p95_ms": 76.79,
+      "exit": 0
+    }
+  },
+  "brief-content": {
+    "rust": {
+      "n": 55,
+      "median_ms": 4.62,
+      "p95_ms": 5.77,
+      "exit": 0
+    },
+    "python_reference": {
+      "n": 55,
+      "median_ms": 29.78,
+      "p95_ms": 33.79,
+      "exit": 0
+    }
+  },
+  "pack": {
+    "rust": {
+      "n": 55,
+      "median_ms": 2.44,
+      "p95_ms": 3.2,
+      "exit": 0
+    },
+    "python_reference": {
+      "n": 55,
+      "median_ms": 22.63,
+      "p95_ms": 28.72,
+      "exit": 0
+    }
+  },
+  "pool": {
+    "rust": {
+      "n": 55,
+      "median_ms": 1.14,
+      "p95_ms": 1.55,
+      "exit": 0
+    },
+    "python_reference": {
+      "n": 55,
+      "median_ms": 19.72,
+      "p95_ms": 21.78,
+      "exit": 2
+    },
+    "note": "Python reference exit 2 \u2014 not comparable as a speed baseline"
+  },
+  "closure": {
+    "rust": {
+      "n": 55,
+      "median_ms": 1.67,
+      "p95_ms": 1.96,
+      "exit": 0
+    },
+    "python_reference": {
+      "n": 55,
+      "median_ms": 17.4,
+      "p95_ms": 19.34,
+      "exit": 0
+    }
+  },
+  "mcp_session_3_requests_rust": {
+    "n": 35,
+    "median_ms": 3.22,
+    "p95_ms": 3.83
+  },
+  "note": "Wall-clock process time including startup, Linux x86_64, synthetic demo fixtures, 5 warm-up runs discarded. Python reference = handover scripts on CPython 3.13.5. Not field workloads. The pool row is NOT a like-for-like speed comparison: the Python reference exits 2 on generic pool names (vocabulary differs); Rust exits 0."
+}

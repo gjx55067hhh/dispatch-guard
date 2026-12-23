@@ -1,0 +1,38 @@
+# Workbench security checks against 15f9a31 (before hardening) and current binary
+# The current tests/workbench.rs security tests import host_allowed/origin_allowed, which do not exist in 15f9a31,
+# so they cannot compile there (see compile log below). This black-box probe sends the same requests over HTTP instead.
+# 9ff0e75 (the hardening commit) has no separate red-phase commit; this log was recorded afterwards without rewriting history.
+
+== current security tests copied onto a detached worktree of 15f9a31
+error[E0432]: unresolved imports `dispatch_guard::workbench::host_allowed`, `dispatch_guard::workbench::origin_allowed`
+   --> tests/workbench.rs:419:37
+    |
+419 |     use dispatch_guard::workbench::{host_allowed, origin_allowed};
+    |                                     ^^^^^^^^^^^^  ^^^^^^^^^^^^^^ no `origin_allowed` in `workbench`
+    |                                     |
+    |                                     no `host_allowed` in `workbench`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `dispatch-guard` (test "workbench") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+
+== probe: 15f9a31 binary
+  GET / with Host: evil.example: HTTP/1.1 200 OK; server running -> UNEXPECTED (expected 403)
+  GET / with missing Host: HTTP/1.1 200 OK; server running -> UNEXPECTED (expected 403)
+  GET / with Host: 127.0.0.1: HTTP/1.1 200 OK; server running -> as expected
+  POST /api/preflight cross-site text/plain: HTTP/1.1 400 Bad Request; server running -> UNEXPECTED (expected 403)
+  POST /api/shutdown without X-Dispatch-Guard: HTTP/1.1 200 OK; server STOPPED -> UNEXPECTED (expected 403)
+  (server was stopped by the previous request; restarting it for this case)
+  POST /api/shutdown cross-site text/plain Origin evil.example: HTTP/1.1 200 OK; server STOPPED -> UNEXPECTED (expected 403)
+  graceful shutdown with header: not attempted, server already stopped (exit=0)
+  unexpected results: 5
+
+== probe: current binary
+  GET / with Host: evil.example: HTTP/1.1 403 Forbidden; server running -> as expected
+  GET / with missing Host: HTTP/1.1 403 Forbidden; server running -> as expected
+  GET / with Host: 127.0.0.1: HTTP/1.1 200 OK; server running -> as expected
+  POST /api/preflight cross-site text/plain: HTTP/1.1 403 Forbidden; server running -> as expected
+  POST /api/shutdown without X-Dispatch-Guard: HTTP/1.1 403 Forbidden; server running -> as expected
+  POST /api/shutdown cross-site text/plain Origin evil.example: HTTP/1.1 403 Forbidden; server running -> as expected
+  POST /api/shutdown with X-Dispatch-Guard: 1: HTTP/1.1 200 OK; exit=0
+  unexpected results: 0

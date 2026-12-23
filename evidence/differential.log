@@ -1,0 +1,8 @@
+preflight          cases=400  agree=398  (99.5%) disagree=2
+dispatch_gate      cases=400  agree=400  (100.0%) disagree=0
+brief_content      cases=400  agree=400  (100.0%) disagree=0
+pack               cases=400  agree=400  (100.0%) disagree=0
+acceptance         cases=300  agree=300  (100.0%) disagree=0
+closure            cases=150  agree=150  (100.0%) disagree=0
+liveness_report    cases=150  agree=150  (100.0%) disagree=0
+pool_check         cases=300  agree=300  (100.0%) disagree=0

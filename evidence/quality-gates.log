@@ -1,0 +1,207 @@
+recorded: 2026-12-23 23:01 CST
+rustc 1.85.1 (4eb161250 2025-03-15)
+$ cargo fmt --check
+fmt_exit=0
+$ cargo clippy --all-targets -- -D warnings
+    Checking dispatch-guard v0.1.0 (.)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.89s
+clippy_exit=0
+$ cargo test
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/debug/deps/dispatch_guard-fc6949b655908561)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/dispatch_guard-9be6bcdfdc827cbd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adversarial.rs (target/debug/deps/adversarial-19270434c2fd7a60)
+
+running 7 tests
+test adversarial_pool_manifest_wrong_shapes ... ok
+test adversarial_ledger_wrong_types_do_not_panic ... ok
+test adversarial_directory_as_taskbook ... ok
+test adversarial_binary_taskbook_is_io_error_not_panic ... ok
+test adversarial_config_file_errors_exit_1 ... ok
+test adversarial_crlf_taskbook_still_parsed ... ok
+test adversarial_unicode_and_huge_inputs_do_not_panic ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/audits.rs (target/debug/deps/audits-ce77c1e21a7615cf)
+
+running 20 tests
+test acceptance_missing_total_reconciliation ... ok
+test acceptance_legacy_pass_form ... ok
+test acceptance_last_line_must_be_verdict ... ok
+test acceptance_derived_mismatch_requires_total_token ... ok
+test acceptance_good_report_passes ... ok
+test acceptance_token_without_body_enumeration ... ok
+test acceptance_template_n_must_equal_token_count ... ok
+test acceptance_prose_tokens_rejected ... ok
+test acceptance_duplicate_registration_must_be_in_verdict ... ok
+test acceptance_completion_claim_needs_bytes_and_content_check ... ok
+test compliance_rates_first_follow_split ... ok
+test liveness_paths_missing_empty_stale ... ok
+test drift_register_lifecycle ... ok
+test closure_counts_and_exit_codes ... ok
+test cli_compliance ... ok
+test liveness_report_step_evidence ... ok
+test cli_drift_exit_codes ... ok
+test cli_liveness_modes ... ok
+test cli_closure_exit_codes ... ok
+test cli_acceptance_exit_codes ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/extra.rs (target/debug/deps/extra-2117736ed5a32e1d)
+
+running 7 tests
+test config_loading_paths ... ok
+test time_parsing_and_formatting ... ok
+test watch_uses_stage_file_and_flags_missing_signal ... ok
+test text_helpers ... ok
+test hook_explicit_dispatch_id_and_missing_ledger ... ok
+test mcp_every_tool_returns_a_verdict ... ok
+test cli_text_outputs_and_error_paths ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+
+     Running tests/gate.rs (target/debug/deps/gate-8d3e1fa11a3565bc)
+
+running 19 tests
+test brief_content_explicit_no_pitfall_with_reason_passes ... ok
+test brief_content_no_file_output_declared_is_ok ... ok
+test brief_content_good_passes_and_reds_caught ... ok
+test missing_file_fails ... ok
+test pack_gate_code_kind_cannot_evade_frontend_pack ... ok
+test pack_gate_full_pack_passes_and_bare_fails ... ok
+test pack_gate_missing_skill_named ... ok
+test pack_gate_pack_section_does_not_self_trigger ... ok
+test pack_gate_plain_book_not_blocked_and_meta_kind_exempt ... ok
+test cli_gate_and_pack_exit_codes ... ok
+test gate_includes_preflight_findings ... ok
+test gate_record_without_summary_fails_gate ... ok
+test good_book_passes_full_gate ... ok
+test missing_attachment_path_fails ... ok
+test deploy_action_requires_authorization_quote_with_time ... ok
+test self_declared_unready_fails_but_meta_mention_does_not ... ok
+test shell_goal_and_unverifiable_end_fail ... ok
+test short_book_and_placeholders_fail ... ok
+test handoff_stage_file_and_interval_clauses_required ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+     Running tests/interfaces.rs (target/debug/deps/interfaces-478522542cf294d6)
+
+running 6 tests
+test watch_once_flags_silent_open_rows ... ok
+test cli_help_and_unknown_command ... ok
+test mcp_stdio_initialize_list_and_call ... ok
+test hook_allows_non_spawn_and_valid_spawn_blocks_bad_spawn ... ok
+test demo_runs_all_gates_and_reports_expected_verdicts ... ok
+test demo_with_relative_dir_still_passes_all_cases ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/ledger_spawn.rs (target/debug/deps/ledger_spawn-2a9b37dd336cb8ee)
+
+running 7 tests
+test audit_bare_spawns_and_warn_buckets ... ok
+test event_style_ledger_is_folded ... ok
+test precheck_gate_not_ok_audit_on_subagent_and_missing_book ... ok
+test amendment_brief_names_are_accepted ... ok
+test precheck_green_and_red_cases ... ok
+test malformed_ledger_lines_are_reported_not_ignored ... ok
+test cli_spawn_commands ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/pool.rs (target/debug/deps/pool-f2b6de6f8bfa8e9e)
+
+running 11 tests
+test busy_without_task_idle_without_reason_illegal_state ... ok
+test init_skeleton_fails_until_filled ... ok
+test audit_detects_fake_fill_patterns ... ok
+test custom_pool_config_is_honoured ... ok
+test good_manifest_passes ... ok
+test missing_pool_and_bad_legacy_manifest_fail ... ok
+test no_fit_reason_must_explain_each_item ... ok
+test unassigned_item_missing_model_and_illegal_pool ... ok
+test all_subagent_code_with_idle_remote_fails_unless_memory_measured ... ok
+test cli_pool_audit_stale_manifest_fails ... ok
+test cli_pool_commands ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/preflight.rs (target/debug/deps/preflight-8a9093dc76ed88c1)
+
+running 23 tests
+test chunk_generation_requires_three_return_rules ... ok
+test channel_book_complete_passes ... ok
+test absolute_promise_vetoed_but_quoted_mention_allowed ... ok
+test channel_book_requires_channel_sections ... ok
+test channel_flag_triggers_channel_layer_even_without_keywords ... ok
+test channel_items_named_individually ... ok
+test chunk_meta_mention_and_code_do_not_trigger ... ok
+test future_tense_gate_record_fails ... ok
+test fetch_requires_pinned_account_and_channel ... ok
+test cli_preflight_exit_codes_and_json ... ok
+test gate_record_without_skill_section_core_fails ... ok
+test four_elements_bold_form_accepted_and_missing_named ... ok
+test gate_record_after_2000_chars_fails ... ok
+test only_check_replay_runs_single_check ... ok
+test missing_attachment_word_fails ... ok
+test good_book_passes_preflight ... ok
+test report_discipline_without_water_level_fails ... ok
+test missing_gate_record_fails ... ok
+test report_discipline_two_reports_with_stage_counts_as_water_level ... ok
+test v2_gate_record_without_summary_fails ... ok
+test site_recipe_without_popup_classification_fails ... ok
+test login_protection_needs_two_objects_and_three_actions ... ok
+test stop_or_replace_requires_in_instance_process_check ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests dispatch_guard
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+test_exit=0
+$ dispatch-guard demo --dir evidence/demo
+dispatch-guard demo — fixtures in evidence/demo
+  OK   preflight green task book                                  expected=PASS actual=PASS
+  OK   preflight shell task book                                  expected=FAIL actual=FAIL
+  OK   dispatch gate green task book                              expected=PASS actual=PASS
+  OK   dispatch gate shell task book with placeholder             expected=FAIL actual=FAIL
+  OK   brief content gate green                                   expected=PASS actual=PASS
+  OK   brief content gate missing pitfall                         expected=FAIL actual=FAIL
+  OK   pack gate fully packed frontend book                       expected=PASS actual=PASS
+  OK   pack gate bare frontend book                               expected=FAIL actual=FAIL
+  OK   pool manifest split across pools                           expected=PASS actual=PASS
+  OK   pool manifest code all on subagent, code pool idle         expected=FAIL actual=FAIL
+  OK   spawn precheck open gated dispatch                         expected=PASS actual=PASS
+  OK   spawn precheck closed dispatch reused                      expected=FAIL actual=FAIL
+  OK   spawn audit with one bare spawn                            expected=FAIL actual=FAIL
+  OK   hook blocks bare spawn                                     expected=FAIL actual=FAIL
+  OK   hook allows gated spawn                                    expected=PASS actual=PASS
+  OK   acceptance well-formed report                              expected=PASS actual=PASS
+  OK   acceptance completion claim without evidence               expected=FAIL actual=FAIL
+  OK   closure ledger overdue item                                expected=FAIL actual=FAIL
+  OK   closure ledger all closed                                  expected=PASS actual=PASS
+  OK   liveness fresh output                                      expected=PASS actual=PASS
+  OK   liveness missing output                                    expected=FAIL actual=FAIL
+  OK   watch silent open dispatch (30 min)                        expected=FAIL actual=FAIL
+  OK   watch fresh open dispatch (5 min)                          expected=PASS actual=PASS
+  OK   compliance audit export parsed                             expected=PASS actual=PASS
+  OK   drift fix not registered                                   expected=FAIL actual=FAIL
+  OK   drift fix registered                                       expected=PASS actual=PASS
+DEMO OK 26/26 cases as expected — report evidence/demo/demo-report.json
+demo_exit=0
