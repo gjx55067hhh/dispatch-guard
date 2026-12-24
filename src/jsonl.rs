@@ -22,6 +22,9 @@ pub fn append_jsonl(path: &Path, entry: &Value) -> Result<(), String> {
     let mut f = OpenOptions::new()
         .create(true)
         .append(true)
+        // Windows grants only FILE_APPEND_DATA to an append-only handle, and
+        // LockFileEx then fails with "Access is denied"; ask for write access too.
+        .write(cfg!(windows))
         .open(path)
         .map_err(|e| format!("打开 JSONL 失败 {}: {e}", path.display()))?;
     f.lock_exclusive()

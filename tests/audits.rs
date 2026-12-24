@@ -224,7 +224,15 @@ fn liveness_paths_missing_empty_stale() {
     assert!(liveness_paths(std::slice::from_ref(&fresh), 120.0, None).is_empty());
     let d = liveness_paths(&[empty, stale, td.path().join("nope")], 120.0, None);
     assert_eq!(d.len(), 3, "{d:?}");
-    // directory uses newest file
+    // directory uses newest file: make fresh unambiguously the newest entry,
+    // since file systems with fine timestamps order empty after fresh.
+    let newer = std::time::SystemTime::now() + std::time::Duration::from_secs(5);
+    fs::File::options()
+        .write(true)
+        .open(&fresh)
+        .unwrap()
+        .set_modified(newer)
+        .unwrap();
     assert!(liveness_paths(&[td.path().to_path_buf()], 120.0, None).is_empty());
 }
 
