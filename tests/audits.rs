@@ -221,7 +221,7 @@ fn liveness_paths_missing_empty_stale() {
         .unwrap()
         .set_modified(old)
         .unwrap();
-    assert!(liveness_paths(&[fresh.clone()], 120.0, None).is_empty());
+    assert!(liveness_paths(std::slice::from_ref(&fresh), 120.0, None).is_empty());
     let d = liveness_paths(&[empty, stale, td.path().join("nope")], 120.0, None);
     assert_eq!(d.len(), 3, "{d:?}");
     // directory uses newest file

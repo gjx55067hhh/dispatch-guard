@@ -129,7 +129,7 @@ fn channel_items_named_individually() {
 fn login_protection_needs_two_objects_and_three_actions() {
     let t = format!(
         "{GOOD}\n浏览器\n{}",
-        &CHANNEL_EXTRA
+        CHANNEL_EXTRA
             .replace("与 cookie", "与状态")
             .replace("不许清除 cookie", "不许清除记录")
             .replace("不破坏登录会话与", "不破坏状态与")
